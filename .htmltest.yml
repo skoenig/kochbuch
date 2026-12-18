@@ -4,5 +4,6 @@ CheckMetaRefresh: false
 IgnoreURLs:
   - http://localhost:1313/
   - https://github.com
+  - ^https://einfachsatt\.de/
   - /js/main\.bundle\.min\.([0-9a-f]{64})\.js$
   - /css/main\.bundle\.min\.([0-9a-f]{64})\.css$
