@@ -18,6 +18,25 @@
       ],
       "matchCurrentVersion": "!/^0/",
       "automerge": true
+    },
+    {
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "indirect"
+      ],
+      "matchPackageNames": [
+        "github.com/jpanther/congo/v2"
+      ],
+      "enabled": true
+    },
+    {
+      "matchDepNames": [
+        "hugo",
+        "github.com/jpanther/congo/v2"
+      ],
+      "groupName": "Hugo and Congo"
     }
   ]
 }
