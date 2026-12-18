@@ -1,6 +1,6 @@
 .PHONY: install lint test all serve clean help
 
-HUGO_VERSION=0.152.2
+HUGO_VERSION := $(shell sed -n 's/^ *hugo-version: *//p' .github/workflows/gh-pages.yml)
 
 .DEFAULT_GOAL := help
 
@@ -21,7 +21,6 @@ serve: install  ## Start local server
 	bin/hugo server --disableFastRender
 
 publish: clean test  ## Prepare publishing
-	sed -i "s/hugo-version:.*$$/hugo-version: $(HUGO_VERSION)/" .github/workflows/gh-pages.yml
 	git add -u
 
 clean:	## Clean temporary files
@@ -31,11 +30,11 @@ bin/htmltest:
 	curl https://htmltest.wjdp.uk | bash
 	chmod +x bin/htmltest
 
-bin/hugo: /tmp/hugo.tar.gz
-	tar xf /tmp/hugo.tar.gz -C bin/ hugo && touch bin/hugo
+bin/hugo: /tmp/hugo_$(HUGO_VERSION).tar.gz
+	tar xf $< -C bin/ hugo && touch bin/hugo
 
-/tmp/hugo.tar.gz:
-	wget https://github.com/gohugoio/hugo/releases/download/v$(HUGO_VERSION)/hugo_extended_$(HUGO_VERSION)_Linux-64bit.tar.gz -O /tmp/hugo.tar.gz
+/tmp/hugo_$(HUGO_VERSION).tar.gz:
+	wget https://github.com/gohugoio/hugo/releases/download/v$(HUGO_VERSION)/hugo_extended_$(HUGO_VERSION)_Linux-64bit.tar.gz -O $@
 
 static/img/%.webp: assets/%.jpg  ## Create webp images from jpg sources
 	exiftran -ai $<
